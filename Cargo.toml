@@ -1,0 +1,8 @@
+[package]
+name = "screenshot"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+eframe = "0.33.3"
+xcap = "0.7.1"
