@@ -2,7 +2,7 @@ mod font;
 
 use crate::font::setup_chinese_fonts;
 use eframe::egui;
-use eframe::egui::{pos2, vec2, Align2, Color32, ColorImage, FontId, Key, Pos2, Rect, Response, Sense, Ui, ViewportCommand, Widget};
+use eframe::egui::{pos2, vec2, Align2, Color32, ColorImage, CursorIcon, FontId, Key, Pos2, Rect, Response, Sense, Ui, ViewportCommand, Widget};
 use std::env;
 use std::ops::Div;
 use std::path::PathBuf;
@@ -181,6 +181,7 @@ impl RegionSelector {
 
 impl Widget for &mut RegionSelector {
     fn ui(self, ui: &mut Ui) -> Response {
+        ui.ctx().set_cursor_icon(CursorIcon::Crosshair);
         let available_size = ui.available_size();
         let response = ui.allocate_rect(
             Rect::from_min_size(pos2(0.0, 0.0), available_size),
